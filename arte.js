@@ -51,8 +51,8 @@ export function bloque(c, parrafos, x, y, ancho, alto, o) {
   c.fillStyle = col; c.textAlign = al; c.textBaseline = 'alphabetic';
   let yy = y + t * (inter * 0.5 + 0.36) + (centro ? Math.max(0, (alto - h) / 2) : 0);
   const xx = al === 'center' ? x + ancho / 2 : x;
-  for (const l of L) { for (const s of l) { c.fillText(s, xx, yy); yy += t * inter; } yy += t * sep; }
-  return { t, fin: yy - t * sep - t * inter, h };
+  const filas = []; for (const l of L) { for (const s of l) { c.fillText(s, xx, yy); filas.push(yy); yy += t * inter; } yy += t * sep; }
+  return { t, fin: yy - t * sep - t * inter, h, filas };
 }
 
 const memoria = new Map();

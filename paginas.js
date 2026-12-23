@@ -13,15 +13,16 @@ export function pCarta(c, d) {
   const [W, H] = A4, k = carta(d), tinta = tintaDe(d), my = d.letra === 'mayus' ? t => t.toUpperCase() : t => t;
   papel(c, W, H, d.fondo); marco(c, W, H, tinta, oro);
   noche(c, 122, 122, W - 244, 640, d.rey, { titulo: 'Correo Real de Oriente', sub: d.rey === 'todos' ? 'Carta de Sus Majestades los Reyes Magos' : 'Carta de Su Majestad el Rey ' + REYES[d.rey].nombre, alto: 292 });
+  if (d.soloFondo) return;
   const fl = d.letra === 'oriente' ? { f: F.carta, peso: 'italic' } : LETRA[d.letra];
   T(c, my(k.fecha), W - 230, 850, { t: d.letra === 'cole' ? 32 : 44, f: fl.f, peso: fl.peso || '', al: 'right', col: '#5B4530', max: 1300 });
   if (d.generico) { const q = T(c, 'Para', 230, 988, { t: 112, peso: '700', col: tinta }); raya(c, 230 + q.w + 30, 996, 980, tinta, 4); } else T(c, my(k.saludo), 230, 988, { t: d.letra === 'cole' ? 76 : 112, f: d.letra === 'oriente' ? F.carta : LETRA[d.letra].f, peso: d.letra === 'cole' ? '' : '700', col: tinta, max: 1640 });
   const cuerpo = k.parrafos.concat(k.posdata ? [k.posdata] : []).map(my);
-  bloque(c, cuerpo, 230, 1040, 1640, 1290, { ...LETRA[d.letra], min: 24 });
+  const texto = bloque(c, cuerpo, 230, 1040, 1640, 1290, { ...LETRA[d.letra], min: 24 });
   T(c, my('Con cariño,'), 230, 2432, { t: d.letra === 'cole' ? 42 : 58, f: fl.f, peso: fl.peso || '' });
   if (d.rey === 'todos') { firma(c, 'melchor', 470, 2550, 140); firma(c, 'gaspar', 960, 2600, 140); firma(c, 'baltasar', 300, 2760, 140); }
   else { firma(c, d.rey, 500, 2622, 225, tinta); T(c, 'Rey ' + REYES[d.rey].nombre + (d.cuando === 'seis' ? ', de puntillas por el salón' : ', de camino por el desierto'), 232, 2776, { t: 42, peso: 'italic', col: '#5B4530' }); }
-  selloDe(c, 1640, 2520, 158, d.rey);
+  if (!d.sinSello) selloDe(c, 1640, 2520, 158, d.rey); return texto;
 }
 
 /* Plantilla para que escriban los niños */
@@ -140,5 +141,5 @@ export const PLANTILLAS = [{ id: 'plantilla', t: 'Carta para escribir', f: (c, d
 
 export function pinta(pag, d, escala, lienzo) {
   const cv = lienzo || document.createElement('canvas'), w = Math.round(pag.m[0] * escala), h = Math.round(pag.m[1] * escala); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-  const c = cv.getContext('2d'); c.setTransform(escala, 0, 0, escala, 0, 0); c.clearRect(0, 0, pag.m[0], pag.m[1]); c.save(); pag.f(c, d); c.restore(); return cv;
+  const c = cv.getContext('2d'); c.setTransform(escala, 0, 0, escala, 0, 0); c.clearRect(0, 0, pag.m[0], pag.m[1]); c.save(); cv.texto = pag.f(c, d); c.restore(); return cv;
 }
