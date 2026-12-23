@@ -1,0 +1,68 @@
+:root{--noche:#14236B;--azul:#2F4BB4;--cielo:#E9EEFF;--oro:#FFD566;--lacre:#A3182B;--tinta:#1B2145;--suave:#4A5280;--linea:#C3CCEE;--rey:#1C3796}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 1.0625rem/1.55 Rosario,system-ui,sans-serif}
+h1,h2,h3{font-family:"Grenze Gotisch",serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--noche)}h3{font-size:1.5rem;color:var(--noche)}
+h2+p{margin-top:.7rem}h3{margin-bottom:.7rem}p{margin:0 0 1em;max-width:66ch}a{color:var(--azul)}
+:focus-visible{outline:3px solid #F29D1F;outline-offset:2px}
+.ancho{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+.cabecera{position:relative;color:#fff;background:linear-gradient(#14236B,#2F4BB4 55%,#8E7FC4 82%,#F6B873);overflow:hidden}
+.cabecera .ancho{position:relative;z-index:2;padding:1.4rem 0 clamp(12.5rem,23vw,17.5rem)}
+.marca{font:600 1.6rem/1 "Grenze Gotisch",serif;color:#fff;text-decoration:none}
+.cabecera h1{font-size:clamp(2.7rem,6.4vw,5rem);max-width:19ch;margin:clamp(1.6rem,4vw,3rem) 0 .9rem}
+.cabecera p{font-size:1.2rem;max-width:42ch;margin:0}
+.escena{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:100%;height:auto;min-width:760px;z-index:1}
+.escena .j{fill:#0D1A52;transition:fill .3s}[data-rey=melchor] .melchor,[data-rey=gaspar] .gaspar,[data-rey=baltasar] .baltasar,[data-rey=todos] .escena .j{fill:var(--oro)}
+.caravana{animation:avanza 5s cubic-bezier(.2,.7,.2,1) both}@keyframes avanza{from{transform:translateX(-90px)}}
+
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;padding:1.5rem 0 4rem}
+.vista{position:sticky;top:1rem}
+.vista canvas{display:block;width:100%;max-width:calc((100vh - 9.5rem)*.707);margin-inline:auto;height:auto;background:#F6E5BD;box-shadow:0 18px 44px -14px rgba(20,35,107,.5)}
+fieldset{border:0;padding:0;margin:0 0 2rem;min-width:0}legend,.rotulo{display:block;padding:0;margin:0 0 .5rem;font-weight:700;font-size:1.125rem;color:var(--noche)}
+.nota{display:block;font-weight:400;font-size:.98rem;color:var(--suave)}
+input[type=text],textarea,select{width:100%;font:inherit;color:inherit;background:var(--cielo);border:2px solid transparent;border-bottom-color:var(--azul);border-radius:6px 6px 0 0;padding:.68rem .8rem}
+input[type=text]:focus,textarea:focus,select:focus{background:#fff;border-color:var(--azul);outline:0;border-radius:6px}
+.nombre input{font:700 2rem/1.1 Almendra,serif;color:var(--rey)}::placeholder{color:#7D87B5;opacity:1}.nombre ::placeholder{font-weight:400;font-style:italic}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+.opciones input{position:absolute;opacity:0;pointer-events:none}
+.opciones label{cursor:pointer;padding:.5rem .85rem;border:2px solid var(--linea);border-radius:6px;background:#fff;user-select:none}
+.opciones label:hover{border-color:var(--azul)}
+.opciones label:has(:checked){background:var(--noche);border-color:var(--noche);color:#fff}
+.opciones label:has(:focus-visible){outline:3px solid #F29D1F;outline-offset:2px}
+.opciones label:has(:disabled){opacity:.42;cursor:not-allowed}
+.reyes{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.reyes label{display:grid;justify-items:center;gap:.35rem;padding:.8rem .3rem .6rem;font:600 1.4rem/1 "Grenze Gotisch",serif;color:var(--c);border-color:var(--linea)}
+.reyes svg{height:74px;width:100%;fill:var(--c)}.reyes label:has(:checked){background:var(--c);border-color:var(--c);color:#fff}.reyes label:has(:checked) svg{fill:var(--oro)}
+.si{display:flex;gap:.6rem;align-items:flex-start;margin-top:.7rem;cursor:pointer}.si input{width:1.25rem;height:1.25rem;margin:.15rem 0 0;accent-color:var(--noche);flex:none}
+details{border-top:2px solid var(--cielo);padding:.9rem 0}summary{cursor:pointer;font-weight:700;font-size:1.125rem;color:var(--noche)}details>*+*{margin-top:.8rem}
+
+.boton{display:inline-block;font:700 1.125rem/1.2 Rosario,sans-serif;text-align:center;text-decoration:none;cursor:pointer;border:2px solid var(--lacre);border-radius:8px;background:var(--lacre);color:#fff;padding:.85rem 1.4rem}
+.boton:hover{background:#7F0F1F;border-color:#7F0F1F}.boton.claro{background:#fff;color:var(--noche);border-color:var(--noche)}.boton.claro:hover{background:var(--cielo)}.boton[disabled]{opacity:.55;cursor:progress}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.1rem}.aviso{min-height:1.6em;text-align:center;margin:.6rem auto 0;color:var(--suave)}
+
+.pack{background:var(--noche);color:#fff;padding:clamp(3rem,7vw,5.5rem) 0}.pack h2{color:#fff}.pack h3{color:var(--oro)}
+.pack .intro{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(1.5rem,5vw,4rem);align-items:end;margin-bottom:2.4rem}.pack p{font-size:1.125rem}
+.compra{background:#fff;color:var(--tinta);padding:1.4rem 1.5rem 1.5rem;border-radius:4px}.compra p{font-size:1.02rem}.compra .precio{font:600 3.2rem/1 "Grenze Gotisch",serif;color:var(--noche);margin:0 0 .4rem}.compra .boton{width:100%}
+.hojas{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-flow:dense;gap:1.4rem 1.1rem;margin:0;padding:0;list-style:none}.hojas li{grid-column:span 1}.hojas li.ancha{grid-column:span 2}
+.hojas canvas{display:block;width:100%;height:auto;background:#F6E5BD}.hojas span{display:block;margin-top:.5rem;line-height:1.25}
+.canje{margin-top:2.6rem;border-top:2px solid var(--azul);padding-top:1.6rem}.canje form{display:flex;gap:.7rem;flex-wrap:wrap;max-width:560px}.canje input{flex:1 1 240px;border-radius:6px}.canje .aviso{text-align:left;color:#fff;margin-left:0}
+.lugares{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem;margin:1rem 0 1.4rem}.lugares label{display:block}.lugares select{margin-top:.25rem;border-radius:6px}
+
+.seccion{padding:clamp(3rem,7vw,5.5rem) 0}.plantillas{display:grid;grid-template-columns:.9fr 1fr 1fr;gap:clamp(1.2rem,4vw,3rem);align-items:start}.plantillas img,.figura img{display:block;width:100%;height:auto;border:1px solid var(--linea)}.plantillas .boton{margin-top:.9rem;width:100%}
+.dudas{background:var(--cielo)}.dudas .ancho{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(1.5rem,5vw,4rem)}.dudas details{border-color:var(--linea)}
+.pie{padding:2.2rem 0 6rem;color:var(--suave)}.pie nav{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-bottom:1rem}
+.texto{max-width:760px}.texto h2{margin:2.4rem 0 .8rem}.texto li{margin-bottom:.5rem}.pista{background:var(--cielo);padding:1.1rem 1.4rem;margin:0 0 1rem;border-left:0}.pista b{display:block;color:var(--noche)}
+.barra{display:none}
+
+@media(max-width:900px){.mesa{grid-template-columns:1fr}.vista{position:static}.vista canvas{max-width:520px}.pack .intro,.dudas .ancho,.plantillas{grid-template-columns:1fr}.hojas{grid-template-columns:repeat(2,1fr)}
+ .barra{display:flex;gap:.6rem;position:fixed;inset:auto 0 0;z-index:9;background:#fff;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(20,35,107,.22)}.barra .boton{flex:1;padding:.8rem .5rem}}
+@media(max-width:560px){.reyes{grid-template-columns:repeat(2,1fr)}.dos{grid-template-columns:1fr}.cabecera p{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.corta .ancho{padding-bottom:clamp(10rem,20vw,15rem)}.corta h1{max-width:18ch;font-size:clamp(2.4rem,5.6vw,4rem)}
+.dosplan{grid-template-columns:repeat(2,minmax(0,380px));margin-top:2rem}.texto{padding:1rem 0 3rem}.texto .pista p:last-child{margin-bottom:0}.pista p+b{margin-top:.6rem;font-size:1rem}
+.canje .si{margin-bottom:1.3rem}
+@media(max-width:900px){.dosplan{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dosplan{grid-template-columns:1fr}}
+.pack .aviso a{color:var(--oro)}
