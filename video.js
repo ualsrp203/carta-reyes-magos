@@ -92,7 +92,7 @@ function vigila(t) { if (!abierto && t >= FIN_GRATIS) { v.pause(); muestra('comp
 function muestra(que) { tapa.hidden = !que; for (const e of tapa.children) e.hidden = e.dataset.t !== que; ver.hidden = que !== '' || !v.paused; }
 function suena() { if (!audio) { const A = window.AudioContext || window.webkitAudioContext, ac = new A(), s = ac.createMediaElementSource(v); s.connect(ac.destination); audio = { ac, s }; } audio.ac.resume(); }
 async function reproduce(desde) { // play() va sin esperas delante: en iPhone tiene que salir del propio toque
-  suena(); empezado = true; c.parentElement.classList.add('grande'); const u = abierto && completo ? completo : url('video/previa.mp4');
+  suena(); empezado = true; c.parentElement.classList.add('grande'); const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) c.scrollIntoView({ block: 'center' }); const u = abierto && completo ? completo : url('video/previa.mp4');
   if (v.src !== u) { v.src = u; v.load(); } else if (desde !== undefined) v.currentTime = desde;
   muestra(''); bucle(); await v.play(); ver.hidden = true;
 }

@@ -76,3 +76,4 @@ details{border-top:2px solid var(--cielo);padding:.9rem 0}summary{cursor:pointer
 #datos input+input{margin-top:.6rem}
 .pack .intro a{color:var(--oro)}
 @media(max-width:900px){.mesa>.vista:has(.cine){order:-1}.cine:not(.grande){max-width:14.5rem}}
+.pasa{text-align:center;margin:.9rem auto 0;max-width:23rem}.pasa a{display:inline-block;padding:.35rem 0;font-weight:700}
