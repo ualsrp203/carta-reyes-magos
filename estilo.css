@@ -66,3 +66,13 @@ details{border-top:2px solid var(--cielo);padding:.9rem 0}summary{cursor:pointer
 .canje .si{margin-bottom:1.3rem}
 @media(max-width:900px){.dosplan{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dosplan{grid-template-columns:1fr}}
 .pack .aviso a{color:var(--oro)}
+[hidden]{display:none!important}
+.cine{position:relative;max-width:23rem;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--noche)}
+.cine canvas{display:block;width:100%;height:100%;box-shadow:none;cursor:pointer}
+.cine video{position:absolute;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none}
+.cine>.boton{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:max-content}
+.tapa{position:absolute;inset:0;display:grid;align-content:end;padding:1.3rem;color:#fff;background:linear-gradient(rgba(11,18,54,.2),rgba(11,18,54,.95) 58%)}
+.tapa h2{color:#fff;font-size:1.75rem;line-height:1.1;margin:0 0 .5rem}.tapa p{margin:0 0 .9rem}.tapa .boton{width:100%;margin-top:.6rem}
+#datos input+input{margin-top:.6rem}
+.pack .intro a{color:var(--oro)}
+@media(max-width:900px){.mesa>.vista:has(.cine){order:-1}.cine:not(.grande){max-width:14.5rem}}
